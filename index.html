@@ -283,6 +283,47 @@ a{color:inherit;text-decoration:none}
 .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
+/* row collapses to single column when only one child is visible */
+.row.solo{grid-template-columns:1fr}
+
+/* empty state */
+.empty{background:#fff;border:1px solid var(--line);border-radius:18px;padding:56px 32px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.empty .ico{width:72px;height:72px;border-radius:18px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent-deep)}
+.empty .ico svg{width:30px;height:30px;stroke:currentColor;stroke-width:1.8;fill:none}
+.empty h2{font-size:22px;font-weight:700;letter-spacing:-.025em;margin-top:6px;color:var(--ink-strong)}
+.empty p{color:var(--muted);font-size:15px;max-width:520px;line-height:1.55}
+.empty .actions{display:flex;gap:10px;margin-top:8px}
+
+/* settings */
+.settings-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 26px;max-width:720px}
+.settings-card h3{font-size:18px;font-weight:700;letter-spacing:-.025em;margin-bottom:18px}
+.set-row{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.set-row:last-of-type{border-bottom:none}
+.set-row .lbl{font-size:13px;color:var(--muted);font-weight:500}
+.set-row .lbl b{display:block;color:var(--ink-strong);font-weight:600;font-size:14px;margin-bottom:2px;letter-spacing:-.01em}
+.set-row input,.set-row select{width:100%;background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13.5px;color:var(--ink)}
+.set-row input:focus,.set-row select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(109,76,242,.10)}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer}
+.toggle input{display:none}
+.toggle .switch{width:38px;height:22px;border-radius:100px;background:#cbd5e1;position:relative;transition:.2s}
+.toggle .switch::after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:.2s}
+.toggle input:checked + .switch{background:var(--accent)}
+.toggle input:checked + .switch::after{transform:translateX(16px)}
+.set-actions{display:flex;gap:10px;margin-top:22px;justify-content:flex-end}
+
+/* partners */
+.partners-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:880px){.partners-grid{grid-template-columns:1fr}}
+.partner-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.partner-card .head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.partner-card .ava{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#fff;font-family:var(--mono)}
+.partner-card h4{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.partner-card small{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+.partner-card .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.partner-card .stat{display:flex;flex-direction:column;gap:2px}
+.partner-card .stat .lbl{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.03em;text-transform:uppercase}
+.partner-card .stat .val{font-size:16px;font-weight:700;color:var(--ink-strong);letter-spacing:-.02em;font-feature-settings:'tnum' 1}
+
 /* responsive */
 @media(max-width:1100px){
   .row{grid-template-columns:1fr}
@@ -316,15 +357,15 @@ a{color:inherit;text-decoration:none}
 <aside class="side">
   <div class="brand"><div class="logo">C</div>Cabinet</div>
   <div class="lbl">Главное</div>
-  <a class="nav on"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Главная</a>
-  <a class="nav"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Активная заявка<span class="badge">1</span></a>
-  <a class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>История заявок</a>
-  <a class="nav"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Балансы</a>
-  <a class="nav"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 7v5h-5"/></svg>Курсы</a>
-  <a class="nav"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Чеки</a>
+  <a class="nav on" data-slug="home" href="#home"><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Главная</a>
+  <a class="nav" data-slug="active" href="#active"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Активная заявка<span class="badge">1</span></a>
+  <a class="nav" data-slug="history" href="#history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>История заявок</a>
+  <a class="nav" data-slug="balances" href="#balances"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Балансы</a>
+  <a class="nav" data-slug="rates" href="#rates"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M21 7v5h-5"/></svg>Курсы</a>
+  <a class="nav" data-slug="receipts" href="#receipts"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg>Чеки</a>
   <div class="lbl">Прочее</div>
-  <a class="nav"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="18" cy="9" r="2"/></svg>Партнёры</a>
-  <a class="nav"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L16.5 2h-4l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L5.1 11a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6a7 7 0 0 0 .1-1z"/></svg>Настройки</a>
+  <a class="nav" data-slug="partners" href="#partners"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="18" cy="9" r="2"/></svg>Партнёры</a>
+  <a class="nav" data-slug="settings" href="#settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L16.5 2h-4l-.3 2.6a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L5.1 11a7 7 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6a7 7 0 0 0 .1-1z"/></svg>Настройки</a>
   <div class="foot">
     <div class="user">
       <span class="ava">МК</span>
@@ -362,7 +403,7 @@ a{color:inherit;text-decoration:none}
     </div>
 
     <!-- KPI -->
-    <div class="kpis reveal">
+    <div class="kpis reveal" data-pages="home">
       <div class="kpi purple">
         <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
         <span class="lbl">Заявок в работе</span>
@@ -392,7 +433,7 @@ a{color:inherit;text-decoration:none}
     <!-- ROW 1 -->
     <div class="row reveal">
       <!-- Active заявка -->
-      <section class="card active-card">
+      <section class="card active-card" data-pages="home active">
         <div class="active-head">
           <div>
             <div class="ttl">
@@ -457,7 +498,7 @@ a{color:inherit;text-decoration:none}
       </section>
 
       <!-- Курсы -->
-      <section class="card rates-card">
+      <section class="card rates-card" data-pages="home rates">
         <div class="card-h" style="padding:0 0 14px 0">
           <div><h3>Курсы в реальном времени</h3><div class="sub">Обновлено 8 секунд назад</div></div>
           <div class="tabs">
@@ -512,7 +553,7 @@ a{color:inherit;text-decoration:none}
     <!-- ROW 2: balances + history table head -->
     <div class="row reveal">
       <!-- HISTORY TABLE -->
-      <section class="card" style="overflow:hidden">
+      <section class="card" style="overflow:hidden" data-pages="home history receipts">
         <div class="card-h">
           <div><h3>История заявок</h3><div class="sub">Все ваши операции с возможностью фильтрации и экспорта</div></div>
         </div>
@@ -558,7 +599,7 @@ a{color:inherit;text-decoration:none}
       </section>
 
       <!-- BALANCES -->
-      <section class="card bal-card">
+      <section class="card bal-card" data-pages="home balances">
         <div class="card-h" style="padding:0 0 14px 0">
           <div><h3>Балансы</h3><div class="sub">Свободные средства на всех счетах</div></div>
           <span class="more">Пополнить →</span>
@@ -596,6 +637,70 @@ a{color:inherit;text-decoration:none}
           <button class="btn btn-ghost" style="flex:1"><svg viewBox="0 0 24 24"><path d="M5 12h14M11 6l-6 6 6 6"/></svg>Вывести</button>
         </div>
       </section>
+    </div>
+
+    <!-- Partners -->
+    <div class="reveal" data-pages="partners">
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div class="head"><span class="ava" style="background:linear-gradient(135deg,#7c5cff,#5b34e8)">АК</span><div><h4>Алексей Корнеев</h4><small>Реферальный · с марта 2026</small></div></div>
+          <div class="stats">
+            <div class="stat"><span class="lbl">Сделок</span><span class="val">48</span></div>
+            <div class="stat"><span class="lbl">Объём</span><span class="val">2.4M ₽</span></div>
+            <div class="stat"><span class="lbl">Комиссия</span><span class="val">24K ₽</span></div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="head"><span class="ava" style="background:linear-gradient(135deg,#15a85a,#0d8147)">ИП</span><div><h4>Иван Петров</h4><small>Оператор-сотрудник</small></div></div>
+          <div class="stats">
+            <div class="stat"><span class="lbl">Сделок</span><span class="val">82</span></div>
+            <div class="stat"><span class="lbl">Объём</span><span class="val">4.1M ₽</span></div>
+            <div class="stat"><span class="lbl">Зарплата</span><span class="val">82K ₽</span></div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="head"><span class="ava" style="background:linear-gradient(135deg,#f0b429,#d68910)">МЗ</span><div><h4>Марина Зорина</h4><small>Менеджер</small></div></div>
+          <div class="stats">
+            <div class="stat"><span class="lbl">Сделок</span><span class="val">34</span></div>
+            <div class="stat"><span class="lbl">Объём</span><span class="val">1.6M ₽</span></div>
+            <div class="stat"><span class="lbl">Зарплата</span><span class="val">45K ₽</span></div>
+          </div>
+        </div>
+        <div class="partner-card">
+          <div class="head"><span class="ava" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">ДВ</span><div><h4>Дмитрий Виноградов</h4><small>Реферальный · с апреля 2026</small></div></div>
+          <div class="stats">
+            <div class="stat"><span class="lbl">Сделок</span><span class="val">21</span></div>
+            <div class="stat"><span class="lbl">Объём</span><span class="val">980K ₽</span></div>
+            <div class="stat"><span class="lbl">Комиссия</span><span class="val">9.8K ₽</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="reveal" data-pages="settings">
+      <div class="settings-card">
+        <h3>Профиль и уведомления</h3>
+        <div class="set-row"><div class="lbl"><b>Имя</b>Отображается в чатах с клиентами</div><input type="text" value="Сергей Зимин"></div>
+        <div class="set-row"><div class="lbl"><b>Email</b>Для входа и алертов</div><input type="email" value="director@lawtech.example"></div>
+        <div class="set-row"><div class="lbl"><b>Телефон</b>Для двух-факторной аутентификации</div><input type="tel" value="+7 999 555-12-34"></div>
+        <div class="set-row"><div class="lbl"><b>Часовой пояс</b>Время в журнале сделок</div><select><option>(UTC+3) Москва</option><option>(UTC+5) Екатеринбург</option><option>(UTC+7) Томск</option></select>
+        </div>
+        <div class="set-row"><div class="lbl"><b>Telegram-уведомления</b>Новые заявки и чеки</div><label class="toggle"><input type="checkbox" checked><span class="switch"></span></label></div>
+        <div class="set-row"><div class="lbl"><b>Email-дайджест</b>Сводка по дню в 21:00</div><label class="toggle"><input type="checkbox" checked><span class="switch"></span></label></div>
+        <div class="set-row"><div class="lbl"><b>2FA</b>Двух-факторная аутентификация</div><label class="toggle"><input type="checkbox"><span class="switch"></span></label></div>
+        <div class="set-actions"><button class="btn btn-ghost">Отмена</button><button class="btn btn-pri">Сохранить</button></div>
+      </div>
+    </div>
+
+    <!-- Empty placeholder -->
+    <div class="empty reveal" id="empty-state" style="display:none">
+      <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h2 id="empty-title">Раздел в разработке</h2>
+      <p id="empty-desc">Здесь будет полный функционал. В продакшн-версии раздел активный.</p>
+      <div class="actions">
+        <button class="btn btn-ghost" onclick="goTo('home')">← Вернуться на главную</button>
+      </div>
     </div>
 
     <footer class="foot">
@@ -735,7 +840,59 @@ function animateCount(el){
   requestAnimationFrame(step);
 }
 
-// reveal + animations
+// sidebar navigation with localStorage persist + URL hash sync
+var PAGES={
+  home:{title:'Главная',crumb:'Главная'},
+  active:{title:'Активная заявка',crumb:'Активная заявка'},
+  history:{title:'История заявок',crumb:'История заявок'},
+  balances:{title:'Балансы',crumb:'Балансы'},
+  rates:{title:'Курсы',crumb:'Курсы'},
+  receipts:{title:'Чеки',crumb:'Чеки'},
+  partners:{title:'Партнёры и сотрудники',crumb:'Партнёры'},
+  settings:{title:'Настройки',crumb:'Настройки'}
+};
+function goTo(slug){
+  if(!PAGES[slug])slug='home';
+  document.querySelectorAll('.side .nav').forEach(function(a){a.classList.toggle('on',a.dataset.slug===slug)});
+  var anyShown=false;
+  document.querySelectorAll('[data-pages]').forEach(function(sec){
+    var on=sec.dataset.pages.split(/\s+/).indexOf(slug)>=0;
+    sec.style.display=on?'':'none';
+    if(on)anyShown=true;
+  });
+  // collapse rows whose only visible child is one .card
+  document.querySelectorAll('.main .content > .row').forEach(function(row){
+    var visible=Array.prototype.filter.call(row.querySelectorAll(':scope > section.card'),function(s){return s.style.display!=='none'});
+    row.style.display=(visible.length===0)?'none':'';
+    row.classList.toggle('solo',visible.length===1);
+  });
+  // empty state
+  var emp=document.getElementById('empty-state');
+  if(!anyShown){
+    emp.style.display='';
+    document.getElementById('empty-title').textContent=PAGES[slug].title+' — в разработке';
+  }else{emp.style.display='none'}
+  // crumb
+  var crumb=document.querySelector('.crumb b');if(crumb)crumb.textContent=PAGES[slug].crumb;
+  document.title='Cabinet · '+PAGES[slug].title;
+  try{localStorage.setItem('cabinet.page',slug)}catch(e){}
+  if(location.hash.replace('#','')!==slug){history.replaceState(null,'','#'+slug)}
+  // re-trigger reveals + animations for new content
+  document.querySelectorAll('.reveal').forEach(function(el){
+    if(el.style.display==='none')return;
+    el.classList.add('in');
+    el.querySelectorAll('[data-count]').forEach(function(c){c.textContent=Math.round(parseFloat(c.dataset.count)).toLocaleString('ru-RU')});
+    el.querySelectorAll('.pbar i[data-w]').forEach(function(i){i.style.width=i.dataset.w+'%'});
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('.side .nav').forEach(function(a){
+  a.addEventListener('click',function(e){e.preventDefault();goTo(a.dataset.slug)});
+});
+window.addEventListener('hashchange',function(){var s=(location.hash||'').replace('#','');if(PAGES[s])goTo(s)});
+
+// reveal + animations (initial)
 var io=new IntersectionObserver(function(ents){
   ents.forEach(function(en){
     if(!en.isIntersecting)return;
@@ -746,6 +903,13 @@ var io=new IntersectionObserver(function(ents){
   });
 },{threshold:.12});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+// boot
+var initial='home';
+var hash=(location.hash||'').replace('#','');
+if(hash&&PAGES[hash])initial=hash;
+else{try{var saved=localStorage.getItem('cabinet.page');if(saved&&PAGES[saved])initial=saved}catch(e){}}
+goTo(initial);
 </script>
 </body>
 </html>
